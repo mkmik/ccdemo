@@ -34,9 +34,10 @@ test.describe('Weekday Game - UI Elements', () => {
     await expect(page.locator('#nextButton')).toBeHidden();
   });
 
-  test('should display current year by default', async ({ page }) => {
-    const currentYear = new Date().getFullYear();
-    await expect(page.locator('#yearDisplay')).toHaveText(currentYear.toString());
+  test('should default to 2027, or the current year if later', async ({ page }) => {
+    const defaultYear = Math.max(2027, new Date().getFullYear());
+    await expect(page.locator('#yearDisplay')).toHaveText(defaultYear.toString());
+    await expect(page.locator('#dateDisplay')).toContainText(defaultYear.toString());
   });
 
   test('should display a valid date', async ({ page }) => {

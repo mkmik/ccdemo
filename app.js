@@ -2,7 +2,8 @@
 
 class WeekdayGame {
     constructor() {
-        this.year = new Date().getFullYear();
+        // Start at 2027, then follow the current year once it moves past that
+        this.year = Math.max(2027, new Date().getFullYear());
         this.currentDate = null;
         this.correctDay = null;
         this.score = 0;
